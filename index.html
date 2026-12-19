@@ -154,6 +154,22 @@ body.site-entered #sobre .about-panel{animation:contentTextIn .8s .48s both}
   .intro-box,.intro-screen,.intro-screen.intro-exit{transition:none;transform:none;filter:none}
 }
 
+
+/* BANNERS DOS PROJETOS */
+.project-video{
+  display:block;width:100%;aspect-ratio:16/9;object-fit:cover;
+  border-radius:16px;margin:0 0 22px;background:#080a12;
+  border:1px solid var(--line);
+}
+.project-placeholder{
+  display:grid;place-items:center;text-align:center;
+  width:100%;min-height:190px;padding:24px;margin:0 0 22px;
+  border:1px dashed #55506f;border-radius:16px;
+  background:linear-gradient(135deg,#171329,#101522);
+  color:#c9bddf;font-size:20px;font-weight:900;line-height:1.5;
+}
+.project-placeholder span{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-top:8px}
+
 </style>
 </head>
 <body>
@@ -199,6 +215,10 @@ body.site-entered #sobre .about-panel{animation:contentTextIn .8s .48s both}
   <div class="projects">
     <article class="project hunger reveal">
       <div class="project-icon">♾️</div>
+      <video class="project-video" controls playsinline preload="metadata">
+        <source src="fome-infinita-trailer.mp4" type="video/mp4">
+        Seu navegador não conseguiu reproduzir este vídeo.
+      </video>
       <h3>Fome Infinita</h3>
       <p>Um addon que mantém sua barra de fome cheia e permite recuperar vida rapidamente. Uma nova experiência para sua sobrevivência!</p>
       <div class="tags"><span class="tag">Minecraft Bedrock</span><span class="tag">Addon</span><span class="tag">CurseForge</span></div>
@@ -208,6 +228,10 @@ body.site-entered #sobre .about-panel{animation:contentTextIn .8s .48s both}
 
     <article class="project hearts reveal reveal-delay-2">
       <div class="project-icon">❤️</div>
+      <div class="project-placeholder">
+        sem vídeo :( preguiça do editor
+        <span>O trailer ainda não foi feito.</span>
+      </div>
       <h3>Custom Hearts 2.0</h3>
       <p>Personalize a interface de vida do Minecraft! Escolha entre corações tradicionais e uma barra de vida inspirada em jogos RPG.</p>
       <div class="tags"><span class="tag">Minecraft Bedrock</span><span class="tag">Resource Pack</span><span class="tag">Customização</span></div>
