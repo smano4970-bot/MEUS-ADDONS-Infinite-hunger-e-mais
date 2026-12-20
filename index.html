@@ -90,4 +90,114 @@ function safeFileName(name) {
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
   setStatus('');
-  const
+  const addonFile = document.getElementById('addonFile').files[0];
+  const coverFile = document.getElementById('coverFile').files[0];
+  const downloadUrl = document.getElementById('downloadUrl').value.trim();
+
+  if (!addonFile) return setStatus('Selecione o arquivo do projeto.', 'error');
+  const extension = addonFile.name.split('.').pop().toLowerCase();
+  if (!['mcpack','mcaddon','zip'].includes(extension)) return setStatus('Use um arquivo .mcpack, .mcaddon ou .zip.', 'error');
+  if (addonFile.size > 50 * 1024 * 1024) return setStatus('O arquivo do projeto ultrapassa 50 MB.', 'error');
+  if (coverFile && (!['image/png','image/jpeg','image/webp'].includes(coverFile.type) || coverFile.size > 5 * 1024 * 1024)) {
+    return setStatus('A capa precisa ser PNG, JPG ou WEBP e ter até 5 MB.', 'error');
+  }
+  if (downloadUrl && !/^https:\/\//i.test(downloadUrl)) return setStatus('O link de download precisa começar com https://.', 'error');
+
+  submitButton.disabled = true;
+  submitButton.textContent = 'Enviando...';
+  const token = crypto.randomUUID();
+  let addonPath = null;
+  let coverPath = null;
+
+  try {
+    addonPath = `${token}/${Date.now()}-${safeFileName(addonFile.name)}`;
+    const { error: uploadError } = await supabase.storage.from('addon-submissions').upload(addonPath, addonFile, {
+      contentType: 'application/octet-stream',
+      upsert: false
+    });
+    if (uploadError) throw uploadError;
+
+    if (coverFile) {
+      coverPath = `${token}/cover-${Date.now()}-${safeFileName(coverFile.name)}`;
+      const { error: coverError } = await supabase.storage.from('addon-submissions').upload(coverPath, coverFile, {
+        contentType: coverFile.type,
+        upsert: false
+      });
+      if (coverError) throw coverError;
+    }
+
+    const payload = {
+      addon_name: document.getElementById('addonName').value.trim(),
+      creator_name: document.getElementById('creatorName').value.trim(),
+      description: document.getElementById('description').value.trim(),
+      category: document.getElementById('category').value,
+      minecraft_version: document.getElementById('mcVersion').value.trim(),
+      download_url: downloadUrl,
+      cover_path: coverPath,
+      file_path: addonPath,
+      status: 'approved'
+    };
+    const { error: insertError } = await supabase.from('addon_submissions').insert(payload);
+    if (insertError) throw insertError;
+
+    form.reset();
+    setStatus('Projeto publicado com sucesso! Ele já está disponível na comunidade do site. Obrigado por compartilhar! ✨', 'success');
+  } catch (error) {
+    console.error('Falha no envio:', error);
+    setStatus('Não foi possível enviar agora. Confira sua conexão e tente novamente. Se continuar, avise o responsável pelo site.', 'error');
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = '🚀 Publicar projeto';
+  }
+});
+</script>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const supabase = createClient('https://xlibvpuxpsacjnunowdx.supabase.co','sb_publishable_TWiNHH2mu6yrSTpfmZTVJQ_Z7Mxcbd7');
+const container = document.getElementById('communityProjects');
+const CACHE_KEY = 'community_addons_cache_v2';
+const CACHE_MAX_AGE = 20 * 60 * 60 * 1000; // 20 horas; URLs assinadas duram 24h
+const escapeHTML = (value='') => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+function renderCards(cards){
+  if(!cards.length){container.innerHTML='<p class="community-state">Ainda não há addons publicados. Volte mais tarde! ✨</p>';return;}
+  container.innerHTML=cards.map(card=>`<article class="community-project">${card.imageURL?`<img loading="lazy" decoding="async" src="${escapeHTML(card.imageURL)}" alt="Capa de ${escapeHTML(card.addon_name)}">`:''}<div class="community-meta">${escapeHTML(card.category)} · Minecraft ${escapeHTML(card.minecraft_version)}</div><h3>${escapeHTML(card.addon_name)}</h3><div class="community-meta">Criado por ${escapeHTML(card.creator_name)}</div><p>${escapeHTML(card.description)}</p>${card.fileURL?`<a class="btn" href="${escapeHTML(card.fileURL)}" target="_blank" rel="noopener noreferrer">⬇ Baixar projeto</a>`:'<p class="community-state">Download indisponível no momento.</p>'}</article>`).join('');
+}
+function showCacheImmediately(){
+  try{
+    const cached=JSON.parse(localStorage.getItem(CACHE_KEY)||'null');
+    if(cached && Array.isArray(cached.cards)){
+      renderCards(cached.cards);
+      return Date.now()-cached.savedAt < CACHE_MAX_AGE;
+    }
+  }catch(error){console.warn('Cache da comunidade indisponível:',error);}
+  return false;
+}
+async function refreshCommunity(){
+  const {data,error}=await supabase.from('addon_submissions')
+    .select('id,addon_name,creator_name,description,category,minecraft_version,download_url,cover_path,file_path,created_at')
+    .eq('status','approved').order('created_at',{ascending:false});
+  if(error){console.error('Falha ao atualizar comunidade:',error);if(!container.children.length)container.innerHTML='<p class="community-state">Não foi possível carregar os projetos agora. Tente novamente.</p>';return;}
+  if(!data || !data.length){renderCards([]);try{localStorage.setItem(CACHE_KEY,JSON.stringify({savedAt:Date.now(),cards:[]}));}catch(_){}return;}
+  const cards=await Promise.all(data.map(async item=>{
+    let imageURL='';
+    if(item.cover_path){const result=await supabase.storage.from('addon-submissions').createSignedUrl(item.cover_path,86400);imageURL=result.data?.signedUrl||'';}
+    let fileURL=item.download_url||'';
+    if(!fileURL && item.file_path){const result=await supabase.storage.from('addon-submissions').createSignedUrl(item.file_path,86400);fileURL=result.data?.signedUrl||'';}
+    return {addon_name:item.addon_name,creator_name:item.creator_name,description:item.description,category:item.category,minecraft_version:item.minecraft_version,imageURL,fileURL};
+  }));
+  renderCards(cards);
+  try{localStorage.setItem(CACHE_KEY,JSON.stringify({savedAt:Date.now(),cards}));}catch(error){console.warn('Não foi possível salvar o cache:',error);}
+}
+const cacheIsFresh=showCacheImmediately();
+if(!cacheIsFresh){
+  if(!container.children.length)container.innerHTML='<p class="community-state">Carregando projetos da comunidade...</p>';
+  refreshCommunity();
+}else{
+  // Mostra os projetos guardados primeiro e atualiza em segundo plano.
+  refreshCommunity();
+}
+</script>
+
+</body>
+</html>
