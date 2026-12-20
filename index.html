@@ -34,7 +34,7 @@ body.site-entered .hero .eyebrow{animation:contentTextIn .7s .35s both}body.site
 </head>
 <body>
 <div class="intro-screen" id="introScreen"><div class="intro-box"><div class="intro-label intro-word">BEM-VINDO AO SITE</div><h1 class="intro-title"><span class="intro-word">Quer ver meus</span><br><span class="gradient intro-word">ADDONS?</span></h1><p class="intro-copy"><span class="intro-word">Então entre já no <strong>Meus Projetos Minecraft</strong>!</span><br><span class="intro-word">Eu só tenho dois addons por enquanto, mas isso não é problema.</span><br><span class="intro-word">Vamos lá?</span></p><button class="btn intro-enter" id="introEnter" type="button">ENTRAR NO SITE&nbsp; →</button></div></div>
-<div class="wrap" id="inicio"><header class="reveal"><div class="brand"><div class="brand-icon">✦</div><span>MEUS PROJETOS</span></div><nav aria-label="Navegação principal"><a href="#projetos">Projetos</a><a href="#comunidade">Comunidade</a><a href="#enviar">Enviar addon</a><a href="#sobre">Sobre</a><a class="admin-link" href="admin.html">ADMIN</a></nav></header>
+<div class="wrap" id="inicio"><header class="reveal"><div class="brand"><div class="brand-icon">✦</div><span>MEUS PROJETOS</span></div><nav aria-label="Navegação principal"><a href="#projetos">Projetos</a><a href="#comunidade">Comunidade</a><a href="#enviar">Enviar addon</a><a href="#sobre">Sobre</a></nav></header>
 <main><section class="hero"><div class="eyebrow reveal">⛏️ PROJETOS PARA MINECRAFT BEDROCK</div><h1 class="reveal reveal-delay-1">Pequenas ideias.<br><span class="gradient">Novas experiências.</span></h1><p class="lead reveal reveal-delay-2">Conheça meus projetos para Minecraft Bedrock. Addons e pacotes de recursos criados para personalizar sua aventura!</p><div class="buttons reveal reveal-delay-3"><a class="btn" href="#projetos">Explorar projetos ↓</a><a class="btn secondary" href="#sobre">Sobre os projetos</a></div></section>
 <section class="section" id="projetos"><div class="kicker reveal">FEITOS POR MIM</div><h2 class="reveal reveal-delay-1">Meus projetos</h2><p class="section-description reveal reveal-delay-2">Conheça minhas criações para Minecraft Bedrock. Baixe os arquivos e experimente!</p><div class="projects">
 <article class="project hunger reveal"><div class="project-icon">♾️</div><video class="project-video" controls playsinline preload="metadata"><source src="fome-infinita-trailer.mp4" type="video/mp4">Seu navegador não conseguiu reproduzir este vídeo.</video><h3>Fome Infinita</h3><p>Um addon que mantém sua barra de fome cheia e permite recuperar vida rapidamente. Uma nova experiência para sua sobrevivência!</p><div class="tags"><span class="tag">Minecraft Bedrock</span><span class="tag">Addon</span><span class="tag">CurseForge</span></div><a class="btn" href="https://1024terabox.com/s/1vlM2ffBpRJCrbYa10zr8tA" target="_blank" rel="noopener noreferrer">⬇ Baixar Fome Infinita</a><div class="note">O download será aberto no Terabox.</div></article>
@@ -43,7 +43,7 @@ body.site-entered .hero .eyebrow{animation:contentTextIn .7s .35s both}body.site
 
 <section class="section" id="comunidade"><div class="kicker reveal">FEITOS PELA COMUNIDADE</div><h2 class="reveal reveal-delay-1">Addons aprovados</h2><p class="section-description">Projetos enviados por criadores e aprovados para aparecer aqui.</p><div id="communityProjects" class="community-grid"><p class="community-state">Carregando projetos aprovados...</p></div></section>
 
-<section class="section" id="enviar"><div class="kicker reveal">COMUNIDADE</div><h2 class="reveal reveal-delay-1">Compartilhe seu addon.</h2><p class="section-description reveal reveal-delay-2">Criou algo para Minecraft Bedrock? Envie seu projeto para análise. Depois da aprovação, ele poderá aparecer na comunidade do site.</p>
+<section class="section" id="enviar"><div class="kicker reveal">COMUNIDADE</div><h2 class="reveal reveal-delay-1">Compartilhe seu addon.</h2><p class="section-description reveal reveal-delay-2">Criou algo para Minecraft Bedrock? Envie seu projeto e ele aparecerá automaticamente na comunidade do site.</p>
 <div class="submit-card reveal">
 <form class="submit-form" id="addonForm">
 <div class="field"><label for="addonName">Nome do projeto *</label><input id="addonName" name="addonName" maxlength="100" required placeholder="Ex.: Mochila de aventura"></div>
@@ -54,10 +54,10 @@ body.site-entered .hero .eyebrow{animation:contentTextIn .7s .35s both}body.site
 <div class="field full"><label for="downloadUrl">Link para baixar (opcional)</label><input id="downloadUrl" name="downloadUrl" type="url" maxlength="2048" placeholder="https://..."><small>Se enviar o arquivo abaixo, não precisa colocar um link.</small></div>
 <div class="field"><label for="addonFile">Arquivo do projeto *</label><input id="addonFile" name="addonFile" type="file" accept=".mcpack,.mcaddon,.zip,application/zip,application/octet-stream" required><small>Formatos: .mcpack, .mcaddon ou .zip. Limite: 50 MB.</small></div>
 <div class="field"><label for="coverFile">Imagem de capa (opcional)</label><input id="coverFile" name="coverFile" type="file" accept="image/png,image/jpeg,image/webp"><small>PNG, JPG ou WEBP. Limite: 5 MB.</small></div>
-<button class="btn" id="submitButton" type="submit">📨 Enviar projeto para análise</button>
+<button class="btn" id="submitButton" type="submit">🚀 Publicar projeto</button>
 <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
 </form>
-<p class="community-note">Todos os envios passam por aprovação antes de aparecer no site. Não envie arquivos de outras pessoas sem autorização, informações pessoais ou conteúdo malicioso.</p>
+<p class="community-note">A publicação é automática e não passa por revisão. Baixe apenas projetos de criadores em quem você confia. Não envie arquivos de outras pessoas sem autorização, informações pessoais ou conteúdo malicioso.</p>
 </div></section>
 
 <section class="section" id="sobre"><div class="about-grid"><div class="reveal"><div class="kicker">POR TRÁS DOS PROJETOS</div><h2>Criatividade em construção.</h2><p class="section-description">Este espaço reúne meus addons e resource packs. Cada projeto é desenvolvido com criatividade, testes e melhorias.</p></div><div class="about-panel reveal reveal-delay-2"><div class="kicker">O QUE VOCÊ ENCONTRA AQUI</div><p>Projetos autorais, downloads, novidades e futuras atualizações para Minecraft Bedrock.</p><div class="stats"><div class="stat"><strong>02</strong><span>Projetos em destaque</span></div><div class="stat"><strong>∞</strong><span>Ideias para criar</span></div></div></div></div></section></main>
@@ -88,4 +88,6 @@ function safeFileName(name) {
 }
 
 form.addEventListener('submit', async (event) => {
-  event.pr
+  event.preventDefault();
+  setStatus('');
+  const
