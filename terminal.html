@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GALAXY OS</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at center, #241044 0%, #090511 65%, #030207 100%);
+  color: #c9a7ff;
+  font-family: monospace;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px;
+}
+
+.computer {
+  width: 100%;
+  max-width: 850px;
+  background: #090710;
+  border: 2px solid #873dcb;
+  border-radius: 14px;
+  box-shadow: 0 0 35px #8126ca55;
+  overflow: hidden;
+}
+
+.top {
+  padding: 15px;
+  background: #190d29;
+  border-bottom: 1px solid #873dcb;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.status { color: #70ffac; }
+
+.screen {
+  padding: 22px;
+  min-height: 410px;
+  max-height: 65vh;
+  overflow-y: auto;
+  line-height: 1.7;
+}
+
+.line { margin-bottom: 7px; overflow-wrap: anywhere; }
+.command { color: white; }
+.system { color: #a879ff; }
+.error { color: #ff6262; }
+.success { color: #70ffac; }
+
+.input-area {
+  display: flex;
+  padding: 15px;
+  gap: 10px;
+  border-top: 1px solid #542b7e;
+  background: #100a19;
+}
+
+.prompt { color: #a879ff; }
+
+input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  font-family: monospace;
+  font-size: 16px;
+}
+
+button {
+  background: #702db3;
+  border: none;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover { background: #9145df; }
+
+body.matrix {
+  background: #001207;
+}
+
+body.matrix .computer {
+  border-color: #00ff77;
+  box-shadow: 0 0 35px #00ff7744;
+}
+
+body.matrix .screen,
+body.matrix .prompt {
+  color: #00ff77;
+}
+
+body.overload {
+  animation: glitch .15s infinite;
+}
+
+@keyframes glitch {
+  0% { transform: translate(0); }
+  25% { transform: translate(2px, -1px); }
+  50% { transform: translate(-2px, 1px); }
+  75% { transform: translate(1px, 2px); }
+  100% { transform: translate(0); }
+}
+
+@media(max-width:500px) {
+  .screen { min-height: 360px; padding: 15px; }
+  .top { font-size: 12px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="computer">
+  <div class="top">
+    <strong>◈ GALAXY OS v1.0</strong>
+    <span class="status">● ONLINE</span>
+  </div>
+
+  <div class="screen" id="screen">
+    <div class="line system">GALAXY OPERATING SYSTEM</div>
+    <div class="line system">Initializing secret terminal...</div>
+    <div class="line success">SYSTEM ONLINE.</div>
+    <div class="line">ACCESS: RESTRICTED</div>
+    <div class="line">Digite <b>help</b> para consultar os comandos.</div>
+    <br>
+  </div>
+
+  <div class="input-area">
+    <span class="prompt">root@galaxy:~$</span>
+    <input id="input" autocomplete="off" placeholder="Digite um comando...">
+    <button onclick="runCommand()">EXECUTAR</button>
+  </div>
+</div>
+
+<script>
+const screen = document.getElementById("screen");
+const input = document.getElementById("input");
+
+function print(text, type = "") {
+  const line = document.createElement("div");
+  line.className = "line " + type;
+  line.textContent = text;
+  screen.appendChild(line);
+  screen.scrollTop = screen.scrollHeight;
+}
+
+function runCommand() {
+  const cmd = input.value.trim().toLowerCase();
+  if (!cmd) return;
+
+  print("root@galaxy:~$ " + cmd, "command");
+  input.value = "";
+
+  switch(cmd) {
+
+    case "help":
+      print("=== COMANDOS DISPONÍVEIS ===", "system");
+      print("help - Lista de comandos");
+      print("whoami - Identidade do sistema");
+      print("galaxy - Ativa o modo espacial");
+      print("matrix - Ativa o modo Matrix");
+      print("137days - Arquivo secreto do survival");
+      print("secret - Mensagem misteriosa");
+      print("overload - Efeito de sobrecarga");
+      print("clear - Limpa o terminal");
+      print("exit - Desativa efeitos especiais");
+      break;
+
+    case "whoami":
+      print("USUÁRIO: VISITANTE");
+      print("SISTEMA: GALAXY HUB");
+      print("NÍVEL DE ACESSO: LIMITADO", "success");
+      break;
+
+    case "galaxy":
+      document.body.classList.remove("matrix", "overload");
+      print("GALAXY MODE ACTIVATED.", "success");
+      print("O universo está ao seu alcance.");
+      break;
+
+    case "matrix":
+      document.body.classList.remove("overload");
+      document.body.classList.toggle("matrix");
+      print("MATRIX MODE ACTIVATED.", "success");
+      break;
+
+    case "137days":
+      print("ARQUIVO: 137 DAYS", "success");
+      print("Um mundo, muitas aventuras.");
+      print("O verdadeiro legado de um sobrevivente.");
+      break;
+
+    case "secret":
+      print("Você encontrou uma área escondida...");
+      print("Mas ainda existem outros segredos por descobrir.", "system");
+      break;
+
+    case "overload":
+      document.body.classList.remove("matrix");
+      document.body.classList.toggle("overload");
+      print("WARNING: SYSTEM OVERLOAD!", "error");
+      break;
+
+    case "clear":
+      screen.innerHTML = "";
+      break;
+
+    case "exit":
+      document.body.classList.remove("matrix", "overload");
+      print("Efeitos desativados.", "success");
+      break;
+
+    default:
+      print("ERRO: COMANDO NÃO RECONHECIDO.", "error");
+      print("Digite help para ver os comandos.");
+  }
+}
+
+input.addEventListener("keydown", e => {
+  if (e.key === "Enter") runCommand();
+});
+</script>
+
+</body>
+</html>
